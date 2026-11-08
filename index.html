@@ -70,6 +70,13 @@
   .pick.too-old { border-color:#b45309; box-shadow:0 10px 34px rgba(180,83,9,.18); }
   .pick.too-old .dl-btn { opacity:.45; pointer-events:none; filter:grayscale(1); }
   .pick.too-old .youtag { display:none; }
+  /* Nouveautés de la version PC, reprises des notes de la release GitHub (voir le script). */
+  .whatsnew { display:none; text-align:left; margin-top:12px; padding:10px 12px; background:var(--card2); border:1px solid var(--line); border-radius:12px; color:var(--mut); font-size:12.5px; line-height:1.55; }
+  .whatsnew.on { display:block; }
+  .whatsnew b { color:var(--txt); font-weight:600; }
+  .whatsnew ul { margin:6px 0 0 18px; }
+  .whatsnew li + li { margin-top:4px; }
+  .pick.too-old .whatsnew { display:none; }
   .oldwin { display:none; margin-top:14px; text-align:left; background:rgba(180,83,9,.12);
             border:1px solid #b45309; border-radius:12px; padding:12px 14px; font-size:13px; line-height:1.5; }
   .pick.too-old .oldwin { display:block; }
@@ -190,6 +197,8 @@
         Télécharger pour Windows
       </a>
       <div class="dl-meta">Version <b class="js-win-ver">…</b> · Windows 10/11 (64 bits)</div>
+      <!-- Rempli par le script à partir des notes de la dernière version ; caché s'il n'y en a pas. -->
+      <div class="whatsnew js-win-news"><b>Nouveautés de la version <span class="js-win-ver">…</span></b><ul></ul></div>
       <div class="youtag">✓ Vous êtes sur Windows</div>
       <!-- Affiché uniquement si le visiteur est sous Windows 7/8/8.1 (voir le script). -->
       <div class="oldwin">
@@ -382,6 +391,24 @@
       });
       if (win){
         setAll('.js-win-link', function(e){ e.href = win.browser_download_url; });
+      }
+      // Nouveautés : les lignes « - … » des notes de la version, en texte brut
+      // (textContent, jamais innerHTML : rien de ce que renvoie GitHub n'est interprété).
+      var points = (rel.body || '').split('\n')
+        .map(function(l){ return l.trim(); })
+        .filter(function(l){ return /^[-*] /.test(l); })
+        .map(function(l){ return l.replace(/^[-*] /, '').replace(/\*\*/g, ''); })
+        .slice(0, 4);
+      if (points.length){
+        setAll('.js-win-news', function(box){
+          var ul = box.querySelector('ul');
+          points.forEach(function(p){
+            var li = document.createElement('li');
+            li.textContent = p;
+            ul.appendChild(li);
+          });
+          box.classList.add('on');
+        });
       }
     })
     .catch(function(){ /* silencieux : lien de secours déjà en place */ });
