@@ -185,6 +185,8 @@
         Télécharger pour Android
       </a>
       <div class="dl-meta">Version <b class="js-apk-ver">…</b> · Android 7 et plus</div>
+      <!-- Rempli par le script à partir des notes de la dernière version Android ; caché s'il n'y en a pas. -->
+      <div class="whatsnew js-apk-news"><b>Nouveautés de la version <span class="js-apk-ver">…</span></b><ul></ul></div>
       <div class="youtag">✓ Vous êtes sur Android</div>
     </div>
 
@@ -379,6 +381,26 @@
   // apparaît à plusieurs endroits (choix en haut de page + section dédiée),
   // et un id ne peut être présent qu'une fois.
   function setAll(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  // Nouveautés d'une version (Windows ou Android) : les lignes « - … » de ses notes, en
+  // texte brut (textContent, jamais innerHTML : rien de ce que renvoie GitHub n'est
+  // interprété). Quatre au plus ; la boîte reste cachée s'il n'y en a pas.
+  function afficherNouveautes(sel, notes){
+    var points = (notes || '').split('\n')
+      .map(function(l){ return l.trim(); })
+      .filter(function(l){ return /^[-*] /.test(l); })
+      .map(function(l){ return l.replace(/^[-*] /, '').replace(/\*\*/g, ''); })
+      .slice(0, 4);
+    if (!points.length) return;
+    setAll(sel, function(box){
+      var ul = box.querySelector('ul');
+      points.forEach(function(p){
+        var li = document.createElement('li');
+        li.textContent = p;
+        ul.appendChild(li);
+      });
+      box.classList.add('on');
+    });
+  }
 
   fetch('https://api.github.com/repos/Abdoul123-info/doulbrowser/releases/latest')
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
@@ -392,24 +414,7 @@
       if (win){
         setAll('.js-win-link', function(e){ e.href = win.browser_download_url; });
       }
-      // Nouveautés : les lignes « - … » des notes de la version, en texte brut
-      // (textContent, jamais innerHTML : rien de ce que renvoie GitHub n'est interprété).
-      var points = (rel.body || '').split('\n')
-        .map(function(l){ return l.trim(); })
-        .filter(function(l){ return /^[-*] /.test(l); })
-        .map(function(l){ return l.replace(/^[-*] /, '').replace(/\*\*/g, ''); })
-        .slice(0, 4);
-      if (points.length){
-        setAll('.js-win-news', function(box){
-          var ul = box.querySelector('ul');
-          points.forEach(function(p){
-            var li = document.createElement('li');
-            li.textContent = p;
-            ul.appendChild(li);
-          });
-          box.classList.add('on');
-        });
-      }
+      afficherNouveautes('.js-win-news', rel.body);
     })
     .catch(function(){ /* silencieux : lien de secours déjà en place */ });
 
@@ -448,6 +453,7 @@
       if (apk){
         setAll('.js-apk-link', function(e){ e.href = apk.browser_download_url; });
       }
+      afficherNouveautes('.js-apk-news', rel.body);
     })
     .catch(function(){ /* silencieux : lien de secours déjà en place */ });
 
