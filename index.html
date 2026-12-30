@@ -49,6 +49,8 @@
   .dl-meta b { color:var(--txt); }
   .prix-ligne { margin-top:6px; }
   .prix-ligne a { color:var(--blue); }
+  .trial-badge { display:inline-flex; align-items:center; justify-content:center; gap:6px; margin:12px auto 0; padding:6px 14px; border-radius:999px; background:#071A1E; border:1px solid rgba(212,175,55,.55); color:#00E676; font-size:12.5px; font-weight:700; letter-spacing:.2px; box-shadow:0 4px 18px rgba(0,230,118,.12); }
+  .trial-badge .tb-gold { color:#D4AF37; }
   .smart { color:var(--mut); font-size:12px; max-width:520px; line-height:1.6; margin-top:6px; }
 
   /* CHOIX DE PLATEFORME — Android d'abord : la majorité des visiteurs arrivent
@@ -184,14 +186,15 @@
       <div class="pk-ico">📱</div>
       <h3>Pour téléphone Android</h3>
       <div class="pk-sub">L'application mobile : téléchargez directement depuis votre téléphone, sans PC.</div>
-      <a class="dl-btn js-apk-link" href="https://github.com/Abdoul123-info/doulbrowser/releases/download/android-v3.17/DoulGet-mobile-v3.17.apk">
+      <div class="trial-badge"><span class="tb-gold">✨</span> 7 jours d'essai gratuit <span class="tb-gold">•</span> Sans carte</div>
+      <a class="dl-btn js-apk-link" href="https://gqrwykhhqjimsgiqkgut.supabase.co/storage/v1/object/public/releases/DoulGet-v3.18.apk?download=DoulGet-v3.18.apk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Télécharger pour Android
       </a>
-      <div class="dl-meta">Version <b class="js-apk-ver">3.17</b> · Android 7 et plus</div>
-      <div class="dl-meta prix-ligne">🎁 3 jours d'essai gratuit, puis <b>dès 1 500 F</b> par mois · <a href="#licence"><b>Voir les prix</b></a></div>
-      <!-- Rempli par le script à partir des notes de la dernière version Android ; caché s'il n'y en a pas. -->
-      <div class="whatsnew js-apk-news"><b>Nouveautés de la version <span class="js-apk-ver">3.17</span></b><ul></ul></div>
+      <div class="dl-meta">Version <b class="js-apk-ver">3.18</b> · Android 7 et plus</div>
+      <div class="dl-meta prix-ligne">🎁 7 jours d'essai gratuit complet (HD + Playlists) · <a href="#licence"><b>Voir les offres</b></a></div>
+      <!-- Notes de la version Android (affichées uniquement si renseignées) -->
+      <div class="whatsnew js-apk-news"><b>Nouveautés de la version <span class="js-apk-ver">3.18</span></b><ul></ul></div>
       <div class="youtag">✓ Vous êtes sur Android</div>
     </div>
 
@@ -199,13 +202,14 @@
       <div class="pk-ico">🖥️</div>
       <h3>Pour ordinateur Windows</h3>
       <div class="pk-sub">Le logiciel PC + son extension navigateur qui détecte les vidéos à votre place.</div>
-      <a class="dl-btn js-win-link" href="https://github.com/Abdoul123-info/doulbrowser/releases/latest">
+      <a class="dl-btn js-win-link" href="https://gqrwykhhqjimsgiqkgut.supabase.co/storage/v1/object/public/releases/DoulGet-Setup-2.6.1.exe?download=DoulGet-Setup-2.6.1.exe">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Télécharger pour Windows
       </a>
-      <div class="dl-meta">Version <b class="js-win-ver">…</b> · Windows 10/11 (64 bits)</div>
-      <!-- Rempli par le script à partir des notes de la dernière version ; caché s'il n'y en a pas. -->
-      <div class="whatsnew js-win-news"><b>Nouveautés de la version <span class="js-win-ver">…</span></b><ul></ul></div>
+      <div class="dl-meta">Version <b class="js-win-ver">2.6.1</b> · Windows 10/11 (64 bits)</div>
+      <div class="dl-meta prix-ligne">🎁 Essai gratuit 7 jours inclus (HD + Playlists)</div>
+      <!-- Notes de la version Windows (affichées uniquement si renseignées) -->
+      <div class="whatsnew js-win-news"><b>Nouveautés de la version <span class="js-win-ver">2.6.1</span></b><ul></ul></div>
       <div class="youtag">✓ Vous êtes sur Windows</div>
       <!-- Affiché uniquement si le visiteur est sous Windows 7/8/8.1 (voir le script). -->
       <div class="oldwin">
@@ -219,7 +223,7 @@
   </div>
 
   <div class="dl-zone" style="margin-top:22px">
-    <div class="smart">🎁 <b>3 jours d'essai gratuit</b> sur les deux versions, puis à partir de 1 500 F.</div>
+    <div class="smart">🎁 <b>7 jours d'essai gratuit</b> complet (HD 1080p + Playlists) sur Android et Windows, sans carte bancaire.</div>
     <div class="smart">📖 Première fois ? Suivez le <a href="guide.html"><b>guide d'utilisation en images</b></a>.</div>
     <div class="smart">💡 Android : autorisez « Installer des applications inconnues ». Windows : si SmartScreen s'affiche, cliquez sur « Informations complémentaires » puis « Exécuter quand même ».</div>
   </div>
@@ -261,14 +265,14 @@
       <div class="feat"><div class="ico">📃</div><h3>Playlists YouTube et séries longues (500+ épisodes)</h3><p>Ouvrez une playlist YouTube pour la télécharger en un clic, ou capturez tous les épisodes d'une longue série (500+ épisodes avec la bonne saison) et rangez le tout automatiquement.</p></div>
       <div class="feat"><div class="ico">🕘</div><h3>Tout est rangé, rien ne se perd</h3><p>Films, séries, musique, documents : vos téléchargements sont classés par catégorie, comme dans IDM. Un fichier supprimé par erreur ? Il reste dans la corbeille.</p></div>
       <div class="feat"><div class="ico">🌐</div><h3>Français / English</h3><p>L'application parle votre langue : basculez entre français et anglais dans le menu, instantanément.</p></div>
-      <div class="feat"><div class="ico">🔑</div><h3>Une licence, activation automatique</h3><p>3 jours d'essai gratuit avec la HD et des téléchargements illimités (les playlists sont réservées à la licence), puis mode gratuit : 3 téléchargements par semaine, en 480p maximum. La licence (mêmes tarifs que sur PC) se paie par mobile money depuis l'application et s'active toute seule dès le paiement confirmé. Vous préférez WhatsApp ? Écrivez au <a href="https://wa.me/22785196143" target="_blank" rel="noopener"><b>+227 85 19 61 43</b></a>.</p></div>
+      <div class="feat"><div class="ico">🔑</div><h3>Une licence, activation automatique</h3><p>7 jours d'essai gratuit complet (HD 1080p, téléchargements illimités et playlists incluses), puis mode gratuit : 480p maximum. La licence (mêmes tarifs que sur PC) se paie par mobile money depuis l'application et s'active toute seule dès le paiement confirmé. Vous préférez WhatsApp ? Écrivez au <a href="https://wa.me/22785196143" target="_blank" rel="noopener"><b>+227 85 19 61 43</b></a>.</p></div>
     </div>
     <div class="dl-zone" style="margin-top:30px">
-      <a class="dl-btn js-apk-link" href="https://github.com/Abdoul123-info/doulbrowser/releases/download/android-v3.17/DoulGet-mobile-v3.17.apk">
+      <a class="dl-btn js-apk-link" href="https://gqrwykhhqjimsgiqkgut.supabase.co/storage/v1/object/public/releases/DoulGet-v3.18.apk?download=DoulGet-v3.18.apk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Télécharger l'APK Android
       </a>
-      <div class="dl-meta">Version <b class="js-apk-ver">3.17</b> · Android 7 et plus · Gratuit à l'essai</div>
+      <div class="dl-meta">Version <b class="js-apk-ver">3.18</b> · Android 7 et plus · 7 jours d'essai gratuit</div>
       <div class="smart">💡 L'APK s'installe hors Play Store : autorisez « Installer des applications inconnues » quand Android le demande. L'intégrité de chaque version est vérifiable par empreinte SHA-256.</div>
       <div class="smart">📖 Première fois sur mobile ? Suivez le <a href="guide.html#mobile-guide"><b>guide d'utilisation en images</b></a>.</div>
     </div>
@@ -333,7 +337,7 @@
     <div class="faq">
       <details>
         <summary>DoulGet est-il gratuit ?</summary>
-        <p>Vous pouvez l'essayer gratuitement pendant 3 jours (sur Android : HD et téléchargements illimités, sans les playlists, réservées à la licence). Ensuite, la version Android reste utilisable en mode gratuit, limité à 3 téléchargements par semaine en 480p maximum. Pour un usage illimité et la HD, une licence s'active à partir de 1 500 FCFA par mobile money — pensée pour être accessible en Afrique de l'Ouest.</p>
+        <p>Vous pouvez l'essayer gratuitement pendant 7 jours (HD 1080p, téléchargements illimités et playlists incluses, sans carte bancaire). Ensuite, l'application reste utilisable en mode gratuit (480p maximum, téléchargement unitaire). Pour un usage illimité, la HD et les playlists/lots, une licence s'active à partir de 1 500 FCFA par mobile money — pensée pour être accessible en Afrique de l'Ouest.</p>
       </details>
       <details>
         <summary>Windows affiche « Windows a protégé votre ordinateur », c'est normal ?</summary>
@@ -349,7 +353,7 @@
       </details>
       <details>
         <summary>DoulGet existe-t-il sur téléphone ?</summary>
-        <p>Oui ! <a href="#mobile"><b>DoulGet Mobile</b></a> est disponible pour Android (7 et plus) : vidéos, MP3, playlists entières, téléchargement accéléré en 16 connexions, historique et corbeille, interface en français ou en anglais. Essai gratuit de 3 jours, puis licence aux mêmes tarifs que sur PC.</p>
+        <p>Oui ! <a href="#mobile"><b>DoulGet Mobile</b></a> est disponible pour Android (7 et plus) : vidéos, MP3, playlists entières, téléchargement accéléré en 16 connexions, historique et corbeille, interface en français ou en anglais. Essai gratuit de 7 jours (HD et playlists incluses), puis licence aux mêmes tarifs que sur PC.</p>
       </details>
       <details>
         <summary>Sur mon Tecno, Infinix ou itel, le téléchargement s'arrête quand je quitte l'application. Pourquoi ?</summary>
@@ -364,7 +368,7 @@
         <summary>Pourquoi payer alors qu'il existe des applis de téléchargement gratuites ?</summary>
         <p>Parce que le « gratuit » vous coûte plus cher qu'il n'y paraît. Les applis gratuites vous imposent des publicités à chaque écran, revendent souvent vos données… et surtout, elles échouent : un téléchargement qui plante à 90 % d'une vidéo de 300 Mo, c'est <b style="color:var(--txt)">300 Mo de forfait brûlés pour rien</b>. Avec nos connexions, ça arrive tous les jours.</p>
         <p>DoulGet, c'est l'inverse : <b style="color:var(--txt)">zéro publicité</b>, la reprise exacte là où la connexion s'est coupée (vos mégas ne sont jamais perdus), jusqu'à 16 connexions simultanées pour aller plus vite, les playlists entières en une fois — et un vrai support en français sur WhatsApp, ici même. Pendant que les applis gratuites cessent de fonctionner à chaque changement de YouTube, DoulGet est maintenu et se met à jour automatiquement.</p>
-        <p>Et vous ne payez jamais à l'aveugle : <b style="color:var(--txt)">3 jours d'essai gratuits</b>. À 1 500 F le mois — moins cher qu'1 Go de données — la licence se rembourse toute seule en mégas économisés.</p>
+        <p>Et vous ne payez jamais à l'aveugle : <b style="color:var(--txt)">7 jours d'essai gratuits</b>. À 1 500 F le mois — moins cher qu'1 Go de données — la licence se rembourse toute seule en mégas économisés.</p>
       </details>
     </div>
   </div>
@@ -380,88 +384,46 @@
 </footer>
 
 <script>
-  // Récupère la dernière version publiée sur GitHub Releases et met à jour
-  // le bouton (lien direct .exe). En cas d'échec, le bouton garde son lien
-  // vers la page "latest" de GitHub.
-  // Les boutons sont ciblés par CLASSE (et non par id) : la même plateforme
-  // apparaît à plusieurs endroits (choix en haut de page + section dédiée),
-  // et un id ne peut être présent qu'une fois.
+  // Liens directs hébergés sur Supabase Storage Pro (bucket public « releases ») :
+  // les versions v3.18 (Android) et v2.6.1 (Windows) sont figées ici et ne sont
+  // plus écrasées par l'API GitHub Releases.
   function setAll(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
-  // Nouveautés d'une version (Windows ou Android) : les lignes « - … » de ses notes, en
-  // texte brut (textContent, jamais innerHTML : rien de ce que renvoie GitHub n'est
-  // interprété). Quatre au plus ; la boîte reste cachée s'il n'y en a pas.
-  function afficherNouveautes(sel, notes){
-    var points = (notes || '').split('\n')
-      .map(function(l){ return l.trim(); })
-      .filter(function(l){ return /^[-*] /.test(l); })
-      .map(function(l){ return l.replace(/^[-*] /, '').replace(/\*\*/g, ''); })
-      .slice(0, 4);
-    if (!points.length) return;
-    setAll(sel, function(box){
-      var ul = box.querySelector('ul');
-      points.forEach(function(p){
-        var li = document.createElement('li');
-        li.textContent = p;
-        ul.appendChild(li);
-      });
-      box.classList.add('on');
-    });
-  }
 
-  fetch('https://api.github.com/repos/Abdoul123-info/doulbrowser/releases/latest')
-    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(rel){
-      var ver = (rel.tag_name || '').replace(/^v/,'');
-      if (ver) setAll('.js-win-ver', function(e){ e.textContent = ver; });
-      var win=null;
-      (rel.assets||[]).forEach(function(a){
-        if (a.name.toLowerCase().endsWith('-setup.exe')) win=a;
-      });
-      if (win){
-        setAll('.js-win-link', function(e){ e.href = win.browser_download_url; });
-      }
-      afficherNouveautes('.js-win-news', rel.body);
-    })
-    .catch(function(){ /* silencieux : lien de secours déjà en place */ });
-
-  // Idem pour DoulGet Mobile : les releases Android sont taguées "android-vX.Y"
-  // (jamais "latest", réservé au .exe Windows) — on prend la version la PLUS ÉLEVÉE.
-  // Pas la première de la liste : GitHub ne range pas par date de création. Quand deux
-  // tags pointent sur le même commit, il départage par le nom, et « android-v3.9 »
-  // passait devant « android-v3.10 » — le site proposait l'ancienne version.
-  // Comparaison numérique, comme le fait l'application.
-  function versionAndroid(tag){
-    return tag.replace('android-v','').split('.').map(function(n){ return parseInt(n,10) || 0; });
-  }
-  function plusRecente(a, b){
-    var va = versionAndroid(a.tag_name), vb = versionAndroid(b.tag_name);
-    for (var i = 0; i < Math.max(va.length, vb.length); i++){
-      var x = va[i] || 0, y = vb[i] || 0;
-      if (x !== y) return x > y;
+  // Suivi GA4 & UTM : remplacez 'G-XXXXXXXXXX' par votre identifiant réel GA4.
+  // Tant que le placeholder est en place, aucun script tiers n'est chargé.
+  var GA_MEASUREMENT_ID = 'G-XXXXXXXXXX';
+  (function(){
+    var params = new URLSearchParams(window.location.search);
+    var utm = {
+      utm_source: params.get('utm_source') || '',
+      utm_medium: params.get('utm_medium') || '',
+      utm_campaign: params.get('utm_campaign') || ''
+    };
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    if (GA_MEASUREMENT_ID && GA_MEASUREMENT_ID !== 'G-XXXXXXXXXX') {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_MEASUREMENT_ID);
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', GA_MEASUREMENT_ID);
     }
-    return false;
-  }
-  fetch('https://api.github.com/repos/Abdoul123-info/doulbrowser/releases?per_page=50')
-    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(list){
-      var rel = null;
-      list.forEach(function(x){
-        if (x.tag_name && x.tag_name.indexOf('android-v') === 0 && !x.draft &&
-            (!rel || plusRecente(x, rel))) rel = x;
+    function bindDownloadEvent(sel, eventName, version){
+      setAll(sel, function(el){
+        el.addEventListener('click', function(){
+          gtag('event', eventName, {
+            binary_version: version,
+            utm_source: utm.utm_source,
+            utm_medium: utm.utm_medium,
+            utm_campaign: utm.utm_campaign
+          });
+        });
       });
-      if (!rel) return;
-      var apk = null;
-      (rel.assets||[]).forEach(function(a){
-        if (a.name.toLowerCase().endsWith('.apk')) apk = a;
-      });
-      var ver = rel.tag_name.replace('android-v','');
-      setAll('.js-apk-ver', function(e){ e.textContent = ver; });
-      if (apk){
-        setAll('.js-apk-link', function(e){ e.href = apk.browser_download_url; });
-      }
-      afficherNouveautes('.js-apk-news', rel.body);
-    })
-    .catch(function(){ /* silencieux : lien de secours déjà en place */ });
+    }
+    bindDownloadEvent('.js-apk-link', 'click_download_android', '3.18');
+    bindDownloadEvent('.js-win-link', 'click_download_windows', '2.6.1');
+  })();
 
   // Met en avant la plateforme de l'appareil du visiteur : la cause des
   // téléchargements « par erreur » était qu'un visiteur sur téléphone
