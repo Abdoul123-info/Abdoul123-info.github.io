@@ -11,6 +11,14 @@
 <meta property="og:description" content="Téléchargez vidéos, musiques et fichiers depuis YouTube, TikTok, Facebook et des centaines d'autres sites, à pleine vitesse. Sur PC Windows et téléphone Android.">
 <meta property="og:image" content="https://abdoul123-info.github.io/icon.png">
 <meta property="og:url" content="https://abdoul123-info.github.io/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZRN0RRRS6F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-ZRN0RRRS6F');
+</script>
 <style>
   :root { --bg:#070d1a; --card:#0d1628; --card2:#111d33; --line:#1d2f52; --blue:#3b82f6; --blue2:#2563eb; --txt:#e8eefc; --mut:#8ea3c8; --ok:#34d399; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -389,9 +397,7 @@
   // plus écrasées par l'API GitHub Releases.
   function setAll(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
 
-  // Suivi GA4 & UTM : remplacez 'G-XXXXXXXXXX' par votre identifiant réel GA4.
-  // Tant que le placeholder est en place, aucun script tiers n'est chargé.
-  var GA_MEASUREMENT_ID = 'G-XXXXXXXXXX';
+  // Suivi GA4 (G-ZRN0RRRS6F) & paramètres UTM sur les clics de téléchargement.
   (function(){
     var params = new URLSearchParams(window.location.search);
     var utm = {
@@ -399,25 +405,17 @@
       utm_medium: params.get('utm_medium') || '',
       utm_campaign: params.get('utm_campaign') || ''
     };
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){ window.dataLayer.push(arguments); }
-    if (GA_MEASUREMENT_ID && GA_MEASUREMENT_ID !== 'G-XXXXXXXXXX') {
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_MEASUREMENT_ID);
-      document.head.appendChild(s);
-      gtag('js', new Date());
-      gtag('config', GA_MEASUREMENT_ID);
-    }
     function bindDownloadEvent(sel, eventName, version){
       setAll(sel, function(el){
         el.addEventListener('click', function(){
-          gtag('event', eventName, {
-            binary_version: version,
-            utm_source: utm.utm_source,
-            utm_medium: utm.utm_medium,
-            utm_campaign: utm.utm_campaign
-          });
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, {
+              binary_version: version,
+              utm_source: utm.utm_source,
+              utm_medium: utm.utm_medium,
+              utm_campaign: utm.utm_campaign
+            });
+          }
         });
       });
     }
